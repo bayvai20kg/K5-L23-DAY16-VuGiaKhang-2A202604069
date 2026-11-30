@@ -39,8 +39,10 @@ Tìm thêm ảnh chứa người nhỏ mà mô hình đã bỏ sót. So sánh c�
 - **Giả thuyết và lựa chọn kỹ thuật:**
   - Sử dụng **bất đồng liên kiến trúc (Cross-Architecture Disagreement)** giữa họ mô hình CNN one-stage (**`YOLOv12l`**, `conf = 0.25`) và họ mô hình Transformer/DETR (**`RT-DETR-L`**, `conf = 0.15`) kết hợp quy tắc lọc diện tích khung bao nhỏ ($\text{area} < 1600\text{ px}^2$, tức $40 \times 40\text{ px}$ để tạo biên dung sai cho dự đoán của mô hình phụ).
   - Nhờ cơ chế Self-Attention toàn cục và truy vấn đối tượng không qua NMS truyền thống, `RT-DETR-L` nhạy hơn với các đối tượng người nhỏ ở hậu cảnh đông đúc. Công thức tính điểm bất đồng trên kho chưa gán nhãn:
-    $$\text{disagreement\_score}(I) = \sum_{b \in B_{\text{RTDETR}}^{\text{unmatched\_small}}} \text{conf}(b) + 0.05 \times \max\left(0, N_{\text{RTDETR}}^{\text{small}} - N_{\text{YOLO}}^{\text{small}}\right)$$
-    trong đó $B_{\text{RTDETR}}^{\text{unmatched\_small}}$ là tập các khung bao người của `RT-DETR-L` có diện tích $< 1600\text{ px}^2$ và có $\max\text{IoU} < 0.50$ so với mọi khung bao của `YOLOv12l`.
+
+$$\operatorname{Score}(I) = \sum_{b \in B_{\text{RTDETR}}^{\text{unmatched}}} \operatorname{conf}(b) + 0.05 \times \max\left(0, N_{\text{RTDETR}}^{\text{small}} - N_{\text{YOLO}}^{\text{small}}\right)$$
+
+  - Trong đó $B_{\text{RTDETR}}^{\text{unmatched}}$ là tập các khung bao người của `RT-DETR-L` có diện tích $< 1600\text{ px}^2$ và có $\max\operatorname{IoU} < 0.50$ so với mọi khung bao của `YOLOv12l`.
 - **Tài liệu kỹ thuật tham khảo:**
   1. Zhang, S. et al. (2019), *"WiderPerson: A Diverse Dataset for Dense Pedestrian Detection in the Wild"*, IEEE Transactions on Multimedia (`dataset/ReadMe.txt`).
   2. Lin, T.-Y. et al. (2014), *"Microsoft COCO: Common Objects in Context"*, ECCV 2014 (Chuẩn đánh giá vật thể nhỏ $\text{area} < 32^2\text{ px}^2$).
