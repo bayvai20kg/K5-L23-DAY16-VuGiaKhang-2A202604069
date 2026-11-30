@@ -2,7 +2,6 @@
 archive.zip
 dataset/
 test_dataset/
-hard_images_poc/
 
 # Model weights (auto-downloaded by ultralytics)
 *.pt
