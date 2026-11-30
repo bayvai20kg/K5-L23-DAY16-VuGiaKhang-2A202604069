@@ -109,5 +109,6 @@ Hoặc mở `PoC_Small_Person_Mining.ipynb` và chọn **Run All**.
   1. Thử nghiệm thêm trên kho ảnh có tỷ lệ lỗi thấp hơn (ví dụ ảnh giao thông thưa) hoặc dùng ngưỡng kích thước theo **tỷ lệ chiều cao ảnh** (`h / img_h`) thay vì pixel tuyệt đối để xử lý ảnh độ phân giải lớn (như `019381.jpg`, `3456×2304`).
   2. Kết hợp thêm tín hiệu độ tin cậy thấp (`0.10 <= conf < 0.25`) của `YOLOv12l` và loại bỏ trùng lặp ảnh (ImageHash) trước khi đưa đi gán nhãn.
 - **Đóng góp từng thành viên**:
+  - Nguyễn Huy Thiên Hòa: Đóng góp ý tưởng thiết kế giải pháp cho vấn đề tìm ảnh chứa lỗi bỏ sót người nhỏ.
   - *(Điền tên thành viên 1)*: Thiết kế thí nghiệm, xử lý dữ liệu WiderPerson và viết pipeline đánh giá.
   - *(Điền tên thành viên 2)*: Triển khai so sánh `YOLOv12l` + `RT-DETR-L`, trực quan hóa ca lỗi và viết báo cáo.
