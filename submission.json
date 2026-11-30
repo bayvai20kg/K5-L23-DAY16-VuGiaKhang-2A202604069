@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "069",
+  "track": "A",
+  "status": "completed",
+  "protocol": {
+    "pool": "widerperson-val-pool-300",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "Chọn ngẫu nhiên (Random Baseline)",
+      "seed": 42
+    },
+    "proposed": {
+      "name": "Bất đồng liên kiến trúc trên khung bao nhỏ (YOLOv12l + RT-DETR-L Small)",
+      "seed": null
+    },
+    "split_rule": "Chia cố định từ 1.000 ảnh tập val.txt của WiderPerson với seed=42 thành 150 ảnh tập phát triển (role=dev) và 300 ảnh kho ứng viên (role=pool) hoàn toàn độc lập.",
+    "verification_rule": "Giữ các lớp người hợp lệ trong WiderPerson (class_label thuộc {1: pedestrians, 2: riders, 3: partially-visible persons}). Sau khi khóa danh sách Top K=20 ảnh mỗi phương pháp từ kho ứng viên (pool=300 ảnh), đối chiếu dự đoán của mô hình chính YOLOv12l (conf=0.25) với nhãn Ground Truth ở ngưỡng IoU = 0.50.",
+    "k": 20,
+    "target_failure": "Ảnh có ít nhất một người nhỏ trong nhãn Ground Truth (diện tích khung bao area < 1024 px^2, tức 32x32 px theo chuẩn COCO small object) bị mô hình chính YOLOv12l (conf=0.25) bỏ sót (không có khung bao dự đoán nào khớp đạt IoU >= 0.50)."
+  }
+}
